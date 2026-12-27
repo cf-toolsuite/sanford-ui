@@ -12,7 +12,7 @@ jobs:
           - jar-base-name: sanford-ui
     steps:
       - uses: actions/checkout@v4
-      - uses: gradle/actions/wrapper-validation@v4
+      - uses: gradle/actions/wrapper-validation@v6
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -27,7 +27,7 @@ jobs:
           npm install @vaadin/hilla-lit-form
           npm install @vaadin/hilla-react-signals
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
       - name: Build artifact
         run: |
           ./gradlew clean setVersion -PnewVersion=${{ github.event.release.tag_name }}
